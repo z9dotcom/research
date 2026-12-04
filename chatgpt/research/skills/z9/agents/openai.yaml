@@ -1,0 +1,7 @@
+interface:
+  display_name: "z9 Research"
+  short_description: "Plan, fan out to Luna/Sol subagents, verify, learn"
+  brand_color: "#2E8B57"
+  default_prompt: "Use z9: plan this, fan the work out to parallel subagents, verify everything, then report:"
+policy:
+  allow_implicit_invocation: true

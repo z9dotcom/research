@@ -1,0 +1,16 @@
+{
+  "name": "research",
+  "version": "1.1.0",
+  "description": "z9 Research: Opus 5.5 plans and verifies while Haiku subagents do the work in parallel, Sonnet handles escalations, with verification gates and a self-improving lessons loop. For big coding and research jobs.",
+  "author": { "name": "z9dotcom" },
+  "homepage": "https://github.com/z9dotcom/research",
+  "repository": "https://github.com/z9dotcom/research",
+  "license": "MIT",
+  "keywords": ["subagents", "orchestration", "research", "opus", "haiku"],
+  "skills": "./z9",
+  "agents": [
+    "./z9/assets/agents/z9-builder.md",
+    "./z9/assets/agents/z9-researcher.md",
+    "./z9/assets/agents/z9-specialist.md"
+  ]
+}

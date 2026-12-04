@@ -1,0 +1,10 @@
+pallets/flask
+fastapi/fastapi
+psf/requests
+encode/httpx
+pydantic/pydantic
+junegunn/fzf
+cli/cli
+tokio-rs/axum
+expressjs/express
+golang/go

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "research",
+  "version": "1.1.0",
+  "description": "z9 Research: the main agent plans and verifies while parallel gpt-6-luna / gpt-6.2-sol subagents do the work, with escalation, verification gates and a self-improving lessons loop. For big coding and research jobs."
+}

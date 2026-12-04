@@ -1,0 +1,20 @@
+{
+  "name": "research",
+  "interface": {
+    "displayName": "z9 Research"
+  },
+  "plugins": [
+    {
+      "name": "research",
+      "source": {
+        "source": "local",
+        "path": "./chatgpt/research"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
