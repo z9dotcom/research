@@ -29,17 +29,34 @@ Why this works: Haiku costs a small fraction of Opus per token and runs fast, so
 | `references/failure-modes.md` | Something went wrong, or before a big run to pre-empt the usual traps. |
 | `references/examples.md` | You want a worked end-to-end example (build, research, audit). |
 | `references/setup.md` | The user asks to install z9 into a project. |
+| `references/writing.md` | Writing mode: the user wants prose cleaned up (drafts, READMEs, docs, emails) without losing facts. |
+| `scripts/tells.py` | Writing mode's checker. Run it; don't read it. |
 
-## Decide: z9 or just do it?
+## Decide: direct, fast path, or full z9?
 
-Use z9 when **all three** hold:
-1. The work splits into **independent pieces** (different files, different sources, different options).
-2. Each piece takes **real effort** — more than a few tool calls.
-3. The pieces can be **checked** — tests, a build, sources you can open.
+Pick the cheapest mode that will reliably pass the check. Orchestration overhead is real: in z9's own benchmark, full z9 on small tasks matched a single Opus session's score at 1.5× the cost, and Anthropic measures multi-agent systems at about 15× the tokens of chat. Fan-out pays off on broad work that splits into independent pieces, and costs more everywhere else.
 
-Otherwise — a handful of tool calls, a tight step-by-step debugging loop, or one subtle decision — do the work yourself, and say why if the user asked for z9. Spawning agents there costs more than it saves.
+| Mode | When | What you do |
+|---|---|---|
+| **Direct** | A handful of tool calls, a tight debug loop, or one subtle decision | Do it yourself. Say why if the user asked for z9. |
+| **Fast path** | The whole job fits in one worker's context **and** has a cheap, reliable check: a test command, a build, a grader, or answers you can spot-check | Give the **entire** task to **one** Haiku worker, run the check yourself, accept on pass. See below. |
+| **Full z9** | The work splits into independent pieces, each takes real effort, and each can be checked | The run loop below. |
 
-Rough sizing: 2–3 subagents for a medium task, 4–6 for a large one, up to ~8 at once. More than that and verification becomes the bottleneck; run in waves.
+When unsure between the fast path and full z9, start with the fast path. A failed check costs one cheap attempt and shows you where the hard part is.
+
+**The cost floor.** z9 can't make an Opus session cheaper than Opus: in z9's re-run, the fast path still cost more than plain Opus on small tasks, because the planner's own reading and checking dominate. If cost matters more than an independent check, tell the user the cheapest option is a cheaper session model (`/model sonnet`, or `/model haiku` when there are tests) and skip z9.
+
+### Fast path (cheap model first, escalate on a failed check)
+
+1. Skip `references/` and the ledger. Read only what you need for the brief: the task and how it's checked.
+2. Dispatch **one** `z9-builder` (code) or `z9-researcher` (research) with the whole task: Goal, Context, Deliverable, Check, and "iterate until the Check passes or you've tried 3 fixes; then report exactly what fails."
+3. Verify with the check itself. For code, run the test or build command yourself and read the counts and exit code; that is enough evidence, so skim the changed-file list for scope instead of re-reading every line. For research, open the sources for two answers: the hardest-looking one and one at random.
+4. Pass: report, saying it ran on the fast path. Fail: re-dispatch once with the exact failure output, then `z9-specialist` (Sonnet), then do it yourself. If the failure shows the job is bigger than it looked, switch to full z9.
+5. RETRO only if something surprised you.
+
+### Full z9
+
+Use it when the three conditions in the table hold. Rough sizing: 2–3 subagents for a medium task, 4–6 for a large one, up to ~8 at once. More than that and verification becomes the bottleneck; run in waves.
 
 ## The run loop
 
@@ -57,7 +74,7 @@ Rough sizing: 2–3 subagents for a medium task, 4–6 for a large one, up to ~8
 
 ### DISPATCH (Haiku / Sonnet)
 
-- Use the **Agent tool**. Prefer the z9 agents when available: `z9-builder` / `z9-researcher` / `z9-specialist` (installed into a project), or `research:z9-builder` etc. (installed as the plugin). Otherwise use `subagent_type: "general-purpose"` with `model: "haiku"` (or `"sonnet"` for specialist work).
+- Use the **Agent tool**. Prefer the z9 agents when available: `z9-builder` / `z9-researcher` / `z9-editor` / `z9-specialist` (installed into a project), or `research:z9-builder` etc. (installed as the plugin). Otherwise use `subagent_type: "general-purpose"` with `model: "haiku"` (or `"sonnet"` for specialist work).
 - Launch **every subagent in a wave in a single message** so they run concurrently.
 - Every brief has **Goal, Context, Scope, Deliverable, Check** (templates in `references/briefing.md`), plus 2–3 self-improving prompt lines from `references/loops.md` §6 (self-critique, rubric, evidence discipline…) and the worker self-check loop: "iterate until the Check passes or you've tried 3 fixes; then report exactly what fails."
 - Spend tokens on the brief, not on fixing results. A vague brief is the single most common reason z9 fails.
@@ -65,7 +82,7 @@ Rough sizing: 2–3 subagents for a medium task, 4–6 for a large one, up to ~8
 ### VERIFY + REPAIR (Opus)
 
 Never pass a worker's output to the user unchecked.
-- **Code:** read the actual diff, rerun tests/build/lint yourself, check it fits the plan and the project's style.
+- **Code:** rerun tests/build/lint yourself; a passing run with zero failures is the main evidence. Read the diff where tests can't speak: risky areas, shared files, style, scope.
 - **Research:** open the sources your conclusion rests on and at least one random citation per report.
 - **Repair** with the cheapest correct fix: small slip → fix it yourself; misunderstanding → rewrite the brief; capability → escalate (Haiku ×2 → Sonnet ×1 → you).
 - **Brief refinement:** if two or more workers made the same mistake, patch the shared context before the next wave.
@@ -98,6 +115,14 @@ Full playbook in `references/build-playbook.md`.
 3. **Assign file ownership**; shared files are yours at integration.
 4. **Build in waves**, verify each diff, then integrate and run everything.
 
+## Writing mode (summary)
+
+When the user wants prose to read like careful human writing (a draft, README, docs, an email), follow `references/writing.md`.
+1. **The gate:** `scripts/tells.py --compare original new --max 1.0` checks tells, facts and length deterministically. Run it; don't eyeball.
+2. **One document:** fast path. One `z9-editor` (Haiku) runs check → rewrite → recheck, and you run the gate once at the end.
+3. **Long document:** one `z9-editor` per section in parallel. You gate the joined result and smooth the seams.
+4. It's a style edit, not detector evasion: keep every fact and invent nothing.
+
 ## Report formats to require
 
 **Researcher**
@@ -124,4 +149,4 @@ Your context is the scarce resource; Haiku's is cheap. Delegate bulk reading and
 
 ## Installing z9 into a project
 
-If the user asks ("/z9 install", "install z9 in this repo"), follow `references/setup.md`: copy the three agents into `.claude/agents/`, add the z9 section to `CLAUDE.md`, offer the recommended settings, and create `.z9/lessons.md`. Show the changes first; merge, never overwrite.
+If the user asks ("/z9 install", "install z9 in this repo"), follow `references/setup.md`: copy the four agents into `.claude/agents/`, add the z9 section to `CLAUDE.md`, offer the recommended settings, and create `.z9/lessons.md`. Show the changes first; merge, never overwrite.

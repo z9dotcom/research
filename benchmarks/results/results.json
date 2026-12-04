@@ -2,6 +2,21 @@
   "rows": [
     {
       "task": "t1-build",
+      "config": "z9v2",
+      "n": 1,
+      "score": 1.0,
+      "points": 69,
+      "max_points": 69,
+      "wall_s": 207.5,
+      "cost_usd": 1.4832171100000002,
+      "turns": 8,
+      "haiku_token_share": 0.1522717554573662,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "cost_per_point": 0.02149590014492754
+    },
+    {
+      "task": "t1-build",
       "config": "z9",
       "n": 2,
       "score": 1.0,
@@ -44,6 +59,22 @@
       "min_score": 1.0,
       "max_score": 1.0,
       "cost_per_point": 0.0013780717391304348
+    },
+    {
+      "task": "t2-bughunt",
+      "config": "z9v2",
+      "n": 1,
+      "score": 1.0,
+      "points": 8,
+      "max_points": 8,
+      "wall_s": 76.9,
+      "cost_usd": 0.8268064,
+      "turns": 28,
+      "haiku_token_share": 0.0,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "regressions_broken": 0,
+      "cost_per_point": 0.1033508
     },
     {
       "task": "t2-bughunt",
@@ -95,6 +126,21 @@
     },
     {
       "task": "t3-research",
+      "config": "z9v2",
+      "n": 1,
+      "score": 1.0,
+      "points": 40,
+      "max_points": 40,
+      "wall_s": 94.0,
+      "cost_usd": 0.7708414300000002,
+      "turns": 3,
+      "haiku_token_share": 0.26546051461697134,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "cost_per_point": 0.019271035750000005
+    },
+    {
+      "task": "t3-research",
       "config": "z9",
       "n": 2,
       "score": 1.0,
@@ -140,6 +186,21 @@
     },
     {
       "task": "t4-deep-research",
+      "config": "z9v2",
+      "n": 1,
+      "score": 1.0,
+      "points": 10,
+      "max_points": 10,
+      "wall_s": 238.7,
+      "cost_usd": 1.09224623,
+      "turns": 7,
+      "haiku_token_share": 0.7063512858813948,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "cost_per_point": 0.10922462299999999
+    },
+    {
+      "task": "t4-deep-research",
       "config": "z9",
       "n": 2,
       "score": 1.0,
@@ -182,26 +243,71 @@
       "min_score": 1.0,
       "max_score": 1.0,
       "cost_per_point": 0.050250605999999996
+    },
+    {
+      "task": "t5-writing",
+      "config": "z9v2",
+      "n": 1,
+      "score": 0.875,
+      "points": 7,
+      "max_points": 8,
+      "wall_s": 172.1,
+      "cost_usd": 0.6565904300000001,
+      "turns": 20,
+      "haiku_token_share": 0.30149786654799615,
+      "min_score": 0.875,
+      "max_score": 0.875,
+      "cost_per_point": 0.09379863285714286
+    },
+    {
+      "task": "t5-writing",
+      "config": "opus",
+      "n": 1,
+      "score": 0.875,
+      "points": 7,
+      "max_points": 8,
+      "wall_s": 124.4,
+      "cost_usd": 0.9777818,
+      "turns": 18,
+      "haiku_token_share": 0.0,
+      "min_score": 0.875,
+      "max_score": 0.875,
+      "cost_per_point": 0.13968311428571428
+    },
+    {
+      "task": "t5-writing",
+      "config": "haiku",
+      "n": 1,
+      "score": 0.875,
+      "points": 7,
+      "max_points": 8,
+      "wall_s": 122.6,
+      "cost_usd": 0.03859188,
+      "turns": 26,
+      "haiku_token_share": 1.0,
+      "min_score": 0.875,
+      "max_score": 0.875,
+      "cost_per_point": 0.005513125714285715
     }
   ],
   "overall": [
     {
-      "config": "z9",
-      "mean_score": 1.0,
-      "suite_cost_usd": 3.7999271350000003,
-      "suite_wall_s": 770.9000000000001
+      "config": "z9v2",
+      "mean_score": 0.975,
+      "suite_cost_usd": 4.8297016,
+      "suite_wall_s": 789.1999999999999
     },
     {
       "config": "opus",
-      "mean_score": 1.0,
-      "suite_cost_usd": 2.5557815075,
-      "suite_wall_s": 455.79999999999995
+      "mean_score": 0.975,
+      "suite_cost_usd": 3.5335633074999997,
+      "suite_wall_s": 580.1999999999999
     },
     {
       "config": "haiku",
-      "mean_score": 1.0,
-      "suite_cost_usd": 0.66680326,
-      "suite_wall_s": 642.3
+      "mean_score": 0.975,
+      "suite_cost_usd": 0.70539514,
+      "suite_wall_s": 764.9
     }
   ],
   "runs": [
@@ -609,6 +715,89 @@
       "haiku_token_share": 0.03800191759002235
     },
     {
+      "task": "t1-build",
+      "config": "z9v2",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "wall_s": 207.5,
+      "duration_ms": 21956,
+      "cost_usd": 1.4832171100000002,
+      "num_turns": 8,
+      "is_error": false,
+      "subtype": "success",
+      "permission_denials": 0,
+      "cost_by_model": {
+        "claude-opus-5-5": 1.4517,
+        "claude-haiku-5-5": 0.0315
+      },
+      "tokens_by_model": {
+        "claude-opus-5-5": 1546375,
+        "claude-haiku-5-5": 277765
+      },
+      "subagent_stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 1,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 1,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "z9-builder": 1
+        }
+      },
+      "grade": {
+        "task": "t1-build",
+        "passed": 69,
+        "total": 69,
+        "per_module": {
+          "roman": [
+            11,
+            11
+          ],
+          "intervals": [
+            11,
+            11
+          ],
+          "lru": [
+            11,
+            11
+          ],
+          "slug": [
+            12,
+            12
+          ],
+          "money": [
+            12,
+            12
+          ],
+          "cron": [
+            12,
+            12
+          ]
+        }
+      },
+      "points": 69,
+      "max_points": 69,
+      "score": 1.0,
+      "haiku_token_share": 0.1522717554573662
+    },
+    {
       "task": "t2-bughunt",
       "config": "haiku",
       "rep": 1,
@@ -738,6 +927,62 @@
       },
       "tokens_by_model": {
         "claude-opus-5-5": 735121
+      },
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "grade": {
+        "task": "t2-bughunt",
+        "bugs_fixed": 8,
+        "bugs_total": 8,
+        "regression_passed": 19,
+        "regression_total": 19
+      },
+      "points": 8,
+      "max_points": 8,
+      "score": 1.0,
+      "haiku_token_share": 0.0,
+      "regressions_broken": 0
+    },
+    {
+      "task": "t2-bughunt",
+      "config": "z9v2",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "wall_s": 76.9,
+      "duration_ms": 75464,
+      "cost_usd": 0.8268064,
+      "num_turns": 28,
+      "is_error": false,
+      "subtype": "success",
+      "permission_denials": 2,
+      "cost_by_model": {
+        "claude-opus-5-5": 0.8268
+      },
+      "tokens_by_model": {
+        "claude-opus-5-5": 538264
       },
       "subagent_stats": {
         "spawned": 0,
@@ -1159,6 +1404,83 @@
       "max_points": 40,
       "score": 1.0,
       "haiku_token_share": 0.3707187021943265,
+      "sourced": 10
+    },
+    {
+      "task": "t3-research",
+      "config": "z9v2",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "wall_s": 94.0,
+      "duration_ms": 20582,
+      "cost_usd": 0.7708414300000002,
+      "num_turns": 3,
+      "is_error": false,
+      "subtype": "success",
+      "permission_denials": 0,
+      "cost_by_model": {
+        "claude-opus-5-5": 0.7427,
+        "claude-haiku-5-5": 0.0281
+      },
+      "tokens_by_model": {
+        "claude-opus-5-5": 660921,
+        "claude-haiku-5-5": 238855
+      },
+      "subagent_stats": {
+        "spawned": 2,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 2
+        },
+        "started_in_background": 2,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 2,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "z9-researcher": 2
+        }
+      },
+      "grade": {
+        "task": "t3-research",
+        "correct": 40,
+        "total": 40,
+        "per_field": {
+          "license": 10,
+          "language": 10,
+          "created_year": 10,
+          "latest_release": 10
+        },
+        "sourced_entries": 10,
+        "per_repo": {
+          "pallets/flask": 4,
+          "fastapi/fastapi": 4,
+          "psf/requests": 4,
+          "encode/httpx": 4,
+          "pydantic/pydantic": 4,
+          "junegunn/fzf": 4,
+          "cli/cli": 4,
+          "tokio-rs/axum": 4,
+          "expressjs/express": 4,
+          "golang/go": 4
+        }
+      },
+      "points": 40,
+      "max_points": 40,
+      "score": 1.0,
+      "haiku_token_share": 0.26546051461697134,
       "sourced": 10
     },
     {
@@ -1665,6 +1987,463 @@
       "score": 1.0,
       "haiku_token_share": 0.6619606423053737,
       "sourced": 10
+    },
+    {
+      "task": "t4-deep-research",
+      "config": "z9v2",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "wall_s": 238.7,
+      "duration_ms": 73151,
+      "cost_usd": 1.09224623,
+      "num_turns": 7,
+      "is_error": false,
+      "subtype": "success",
+      "permission_denials": 0,
+      "cost_by_model": {
+        "claude-opus-5-5": 0.9043,
+        "claude-haiku-5-5": 0.1879
+      },
+      "tokens_by_model": {
+        "claude-opus-5-5": 786736,
+        "claude-haiku-5-5": 1892438
+      },
+      "subagent_stats": {
+        "spawned": 5,
+        "requested": {
+          "background": 0,
+          "foreground": 3,
+          "unset": 2
+        },
+        "started_in_background": 2,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 5,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "z9-researcher": 2,
+          "web-fetch": 3
+        }
+      },
+      "grade": {
+        "task": "t4-deep-research",
+        "correct": 10,
+        "total": 10,
+        "sourced": 10,
+        "per_question": {
+          "q1": {
+            "ok": true,
+            "got": "2010"
+          },
+          "q2": {
+            "ok": true,
+            "got": "v0.4.0"
+          },
+          "q3": {
+            "ok": true,
+            "got": "19"
+          },
+          "q4": {
+            "ok": true,
+            "got": "2014"
+          },
+          "q5": {
+            "ok": true,
+            "got": "1.23.0"
+          },
+          "q6": {
+            "ok": true,
+            "got": "1.0.9"
+          },
+          "q7": {
+            "ok": true,
+            "got": ">=3.9"
+          },
+          "q8": {
+            "ok": true,
+            "got": "2021-07-30"
+          },
+          "q9": {
+            "ok": true,
+            "got": "go1.27.4"
+          },
+          "q10": {
+            "ok": true,
+            "got": "fastapi"
+          }
+        }
+      },
+      "points": 10,
+      "max_points": 10,
+      "score": 1.0,
+      "haiku_token_share": 0.7063512858813948,
+      "sourced": 10
+    },
+    {
+      "task": "t5-writing",
+      "config": "haiku",
+      "rep": 1,
+      "model": "claude-haiku-5-5",
+      "exit_code": 0,
+      "wall_s": 122.6,
+      "duration_ms": 122047,
+      "cost_usd": 0.03859188,
+      "num_turns": 26,
+      "is_error": false,
+      "subtype": "success",
+      "permission_denials": 5,
+      "cost_by_model": {
+        "claude-haiku-5-5": 0.0386
+      },
+      "tokens_by_model": {
+        "claude-haiku-5-5": 547023
+      },
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "grade": {
+        "task": "t5-writing",
+        "passed": 7,
+        "total": 8,
+        "facts_kept": 39,
+        "facts_total": 40,
+        "mean_density_before": 8.73,
+        "mean_density_after": 0.0,
+        "per_passage": {
+          "p1": {
+            "ok": false,
+            "density_before": 12.64,
+            "density_after": 0.0,
+            "facts_kept": 4,
+            "length_ratio": 0.92
+          },
+          "p2": {
+            "ok": true,
+            "density_before": 8.66,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.96
+          },
+          "p3": {
+            "ok": true,
+            "density_before": 7.57,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.95
+          },
+          "p4": {
+            "ok": true,
+            "density_before": 6.75,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.94
+          },
+          "p5": {
+            "ok": true,
+            "density_before": 9.02,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.88
+          },
+          "p6": {
+            "ok": true,
+            "density_before": 8.4,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.91
+          },
+          "p7": {
+            "ok": true,
+            "density_before": 9.2,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.91
+          },
+          "p8": {
+            "ok": true,
+            "density_before": 7.57,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.96
+          }
+        }
+      },
+      "points": 7,
+      "max_points": 8,
+      "score": 0.875,
+      "haiku_token_share": 1.0,
+      "facts_kept": 39,
+      "density_after": 0.0
+    },
+    {
+      "task": "t5-writing",
+      "config": "opus",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "wall_s": 124.4,
+      "duration_ms": 123904,
+      "cost_usd": 0.9777818,
+      "num_turns": 18,
+      "is_error": false,
+      "subtype": "success",
+      "permission_denials": 3,
+      "cost_by_model": {
+        "claude-opus-5-5": 0.9778
+      },
+      "tokens_by_model": {
+        "claude-opus-5-5": 619257
+      },
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "grade": {
+        "task": "t5-writing",
+        "passed": 7,
+        "total": 8,
+        "facts_kept": 39,
+        "facts_total": 40,
+        "mean_density_before": 8.73,
+        "mean_density_after": 0.11,
+        "per_passage": {
+          "p1": {
+            "ok": true,
+            "density_before": 12.64,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.87
+          },
+          "p2": {
+            "ok": true,
+            "density_before": 8.66,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.93
+          },
+          "p3": {
+            "ok": true,
+            "density_before": 7.57,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.87
+          },
+          "p4": {
+            "ok": true,
+            "density_before": 6.75,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.93
+          },
+          "p5": {
+            "ok": true,
+            "density_before": 9.02,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.93
+          },
+          "p6": {
+            "ok": false,
+            "density_before": 8.4,
+            "density_after": 0.0,
+            "facts_kept": 4,
+            "length_ratio": 0.93
+          },
+          "p7": {
+            "ok": true,
+            "density_before": 9.2,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.9
+          },
+          "p8": {
+            "ok": true,
+            "density_before": 7.57,
+            "density_after": 0.85,
+            "facts_kept": 5,
+            "length_ratio": 0.93
+          }
+        }
+      },
+      "points": 7,
+      "max_points": 8,
+      "score": 0.875,
+      "haiku_token_share": 0.0,
+      "facts_kept": 39,
+      "density_after": 0.11
+    },
+    {
+      "task": "t5-writing",
+      "config": "z9v2",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "wall_s": 172.1,
+      "duration_ms": 171485,
+      "cost_usd": 0.6565904300000001,
+      "num_turns": 20,
+      "is_error": false,
+      "subtype": "success",
+      "permission_denials": 5,
+      "cost_by_model": {
+        "claude-opus-5-5": 0.6351,
+        "claude-haiku-5-5": 0.0215
+      },
+      "tokens_by_model": {
+        "claude-opus-5-5": 667087,
+        "claude-haiku-5-5": 287938
+      },
+      "subagent_stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 0,
+          "foreground": 1,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "z9-editor": 1
+        }
+      },
+      "grade": {
+        "task": "t5-writing",
+        "passed": 7,
+        "total": 8,
+        "facts_kept": 39,
+        "facts_total": 40,
+        "mean_density_before": 8.73,
+        "mean_density_after": 0.12,
+        "per_passage": {
+          "p1": {
+            "ok": false,
+            "density_before": 12.64,
+            "density_after": 0.0,
+            "facts_kept": 4,
+            "length_ratio": 0.78
+          },
+          "p2": {
+            "ok": true,
+            "density_before": 8.66,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.79
+          },
+          "p3": {
+            "ok": true,
+            "density_before": 7.57,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.77
+          },
+          "p4": {
+            "ok": true,
+            "density_before": 6.75,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.77
+          },
+          "p5": {
+            "ok": true,
+            "density_before": 9.02,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.74
+          },
+          "p6": {
+            "ok": true,
+            "density_before": 8.4,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.8
+          },
+          "p7": {
+            "ok": true,
+            "density_before": 9.2,
+            "density_after": 0.0,
+            "facts_kept": 5,
+            "length_ratio": 0.82
+          },
+          "p8": {
+            "ok": true,
+            "density_before": 7.57,
+            "density_after": 0.96,
+            "facts_kept": 5,
+            "length_ratio": 0.83
+          }
+        }
+      },
+      "points": 7,
+      "max_points": 8,
+      "score": 0.875,
+      "haiku_token_share": 0.30149786654799615,
+      "facts_kept": 39,
+      "density_after": 0.12
     }
   ]
 }

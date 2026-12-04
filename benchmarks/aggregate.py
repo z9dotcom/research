@@ -12,8 +12,10 @@ TASK_LABEL = {
     "t2-bughunt": "T2 bug hunt: 8 seeded bugs, 19 regression tests",
     "t3-research": "T3 research: 40 facts on 10 repos",
     "t4-deep-research": "T4 deep research: 10 multi-hop questions",
+    "t5-writing": "T5 writing cleanup: 8 AI-styled passages",
 }
-CONFIG_LABEL = {"z9": "z9 (Opus 5.5 plans + Haiku workers)", "opus": "Opus 5.5 alone", "haiku": "Haiku alone"}
+CONFIG_LABEL = {"z9v2": "z9 v1.2 (with fast path)", "z9": "z9 v1.1 (Opus 5.5 plans + Haiku workers)",
+                "opus": "Opus 5.5 alone", "haiku": "Haiku alone"}
 
 
 def score(task, g):
@@ -28,6 +30,8 @@ def score(task, g):
         return g["correct"], g["total"], {"sourced": g.get("sourced_entries")}
     if task == "t4-deep-research":
         return g["correct"], g["total"], {"sourced": g.get("sourced")}
+    if task == "t5-writing":
+        return g["passed"], g["total"], {"facts_kept": g.get("facts_kept"), "density_after": g.get("mean_density_after")}
     raise ValueError(task)
 
 

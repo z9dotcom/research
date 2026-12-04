@@ -3,7 +3,7 @@
 Templates live in this skill's `assets/` folder. Before writing anything, list the changes for the user; never overwrite an existing file — merge.
 
 ## 1. Custom agents
-Copy the three files from `assets/codex-agents/` to:
+Copy the four files from `assets/codex-agents/` to:
 - `~/.codex/agents/` — personal, available in every project (recommended), or
 - `<project>/.codex/agents/` — this project only.
 
@@ -12,6 +12,7 @@ Copy the three files from `assets/codex-agents/` to:
 | `z9_builder.toml` | `gpt-6-luna` | high | one implementation subtask within owned files |
 | `z9_researcher.toml` | `gpt-6-luna` | high | one research lane, sourced findings, read-only |
 | `z9_specialist.toml` | `gpt-6.2-sol` | high | judgment-heavy work and escalations |
+| `z9_editor.toml` | `gpt-6-luna` | high | writing mode: rewrites one document or section, gated by `scripts/tells.py` |
 
 If a file with the same name exists, show the difference and ask before replacing it. If the user's plan or client doesn't offer one of these models, swap in the closest model from their picker and keep the same roles. Agent files can't create a separate read-only sandbox — the researcher stays read-only by instruction; sandbox and approvals come from the main session.
 

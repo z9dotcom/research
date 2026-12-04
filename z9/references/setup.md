@@ -3,13 +3,14 @@
 Templates live in this skill's `assets/` folder. Install into the project the user is working in (its root, where `.claude/` lives or will live). Before writing anything, list the changes for the user; never overwrite an existing file — merge.
 
 ## 1. Agents
-Copy the three agent files from `assets/agents/` into `<project>/.claude/agents/`:
+Copy the four agent files from `assets/agents/` into `<project>/.claude/agents/`:
 
 | File | Model | Role |
 |---|---|---|
 | `z9-researcher.md` | Haiku | one research lane, sourced findings |
 | `z9-builder.md` | Haiku | one implementation subtask within owned files |
 | `z9-specialist.md` | Sonnet | escalations: failed-twice or harder subtasks |
+| `z9-editor.md` | Haiku | writing mode: rewrites one document or section, gated by `scripts/tells.py` |
 
 If a file with the same name exists, show the difference and ask before replacing it.
 
@@ -42,4 +43,4 @@ Create `<project>/.z9/lessons.md` with a one-line header (`# z9 lessons for this
 Tell the user what was added and where, that the new agents and settings take effect in the next session (or after `/agents` reloads them), and finish with a two-line "how to use it now" reminder: `/z9 <big task>` and `/z9` alone for the guide.
 
 ## Plugin installs
-If z9 was installed as a Claude Code plugin (`/plugin install research@research`), the three agents already ship with it as `research:z9-builder`, `research:z9-researcher` and `research:z9-specialist`, and the skill is `/research:z9`. Skip step 1 unless the user also wants un-prefixed project agents.
+If z9 was installed as a Claude Code plugin (`/plugin install research@research`), the four agents already ship with it as `research:z9-builder`, `research:z9-researcher`, `research:z9-editor` and `research:z9-specialist`, and the skill is `/research:z9`. Skip step 1 unless the user also wants un-prefixed project agents.

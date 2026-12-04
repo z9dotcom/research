@@ -6,8 +6,8 @@
 
 | App | Planner (main session) | Workers (volume) | Specialist (escalations) |
 |---|---|---|---|
-| Claude Code | Opus 5.5 (`claude-opus-5-5`) | Haiku: `z9-builder`, `z9-researcher` | Sonnet: `z9-specialist` |
-| ChatGPT / Codex | `gpt-6.2-sol` (high effort), or the strongest model you have | `gpt-6-luna`: `z9_builder`, `z9_researcher` | `gpt-6.2-sol`: `z9_specialist` |
+| Claude Code | Opus 5.5 (`claude-opus-5-5`) | Haiku: `z9-builder`, `z9-researcher`, `z9-editor` | Sonnet: `z9-specialist` |
+| ChatGPT / Codex | `gpt-6.2-sol` (high effort), or the strongest model you have | `gpt-6-luna`: `z9_builder`, `z9_researcher`, `z9_editor` | `gpt-6.2-sol`: `z9_specialist` |
 
 ```
               ┌──────────── planner (Opus 5.5 / Sol) ───────────┐
@@ -27,29 +27,33 @@
 
 ## Why
 
-- **Cheaper on big jobs.** Worker models cost a small fraction of the planner's price per token, and they do the bulk reading, searching and typing.
-- **Faster on big jobs.** Independent pieces run in parallel.
-- **Still high quality.** The planner does the judgment and checks every worker result before it reaches you.
+- Built to be cheaper on big jobs: worker models cost a small fraction of the planner's price per token, and they do the bulk reading, searching and typing. This hasn't been measured on big jobs yet, and on small jobs z9 costs more (see Benchmarks).
+- Built to be faster on big jobs: independent pieces run in parallel.
+- Checked work: the planner does the judgment and checks every worker result before it reaches you.
 
-**The honest cost note.** The planner still spends tokens on planning, briefing, verifying and synthesizing, and some work gets redone. So the real saving is smaller than the per-token price gap. It is biggest on wide research, codebase mapping, migrations and test suites, and smallest on small or judgment-heavy tasks. For small tasks z9 tells the agent to skip the workflow. The benchmark below shows the small-task side of this.
+**The honest cost note.** The planner still spends tokens on planning, briefing, verifying and synthesizing, and some work gets redone. So the real saving is smaller than the per-token price gap. It should be biggest on wide research, codebase mapping, migrations and test suites (not measured yet), and it is smallest on small or judgment-heavy tasks. For small tasks z9 tells the agent to skip the workflow. The benchmarks below show the small-task side of this.
 
 ## Benchmarks (real runs)
 
-Four auto-graded tasks, each run headless in Claude Code in December 2026. Method, caveats and raw data are in [`benchmarks/`](benchmarks/README.md).
+Five auto-graded tasks, each run headless in Claude Code in December 2026. Method, caveats and raw data are in [`benchmarks/`](benchmarks/README.md). z9 v1.1 is the first release; v1.2 adds the fast path and writing mode. Each cell shows score · time · cost.
 
-| Task | z9 | Opus 5.5 alone | Haiku alone |
-|---|---|---|---|
-| T1 build: 6 modules, 69 hidden tests | 69/69 · 228s · $1.16 | 69/69 · 169s · $0.95 | 69/69 · 191s · $0.10 |
-| T2 bug hunt: 8 planted bugs | 8/8, 0 regressions · 89s · $0.70 | 8/8, 0 regressions · 76s · $0.56 | 8/8, 0 regressions · 104s · $0.04 |
-| T3 research: 40 facts on 10 repos | 40/40 · 118s · $0.66 | 40/40 · 51s · $0.45 | 40/40 · 48s · $0.03 |
-| T4 deep research: 10 multi-hop questions | 10/10 · 336s · $1.28 | 10/10 · 160s · $0.59 | 10/10 · 299s · $0.50 |
-| **Whole suite** | **100% · 12.8 min · $3.80** | **100% · 7.6 min · $2.56** | **100% · 10.7 min · $0.67** |
+| Task | z9 v1.2 | z9 v1.1 | Opus 5.5 alone | Haiku alone |
+|---|---|---|---|---|
+| T1 build: 6 modules, 69 hidden tests | 69/69 · 208s · $1.48 | 69/69 · 228s · $1.16 | 69/69 · 169s · $0.95 | 69/69 · 191s · $0.10 |
+| T2 bug hunt: 8 planted bugs | 8/8 · 77s · $0.83 | 8/8 · 89s · $0.70 | 8/8 · 76s · $0.56 | 8/8 · 104s · $0.04 |
+| T3 research: 40 facts on 10 repos | 40/40 · 94s · $0.77 | 40/40 · 118s · $0.66 | 40/40 · 51s · $0.45 | 40/40 · 48s · $0.03 |
+| T4 deep research: 10 multi-hop questions | 10/10 · 239s · $1.09 | 10/10 · 336s · $1.28 | 10/10 · 160s · $0.59 | 10/10 · 299s · $0.50 |
+| T5 writing cleanup: 8 AI-styled passages | 7/8 · 172s · $0.66 | not run | 7/8 · 124s · $0.98 | 7/8 · 123s · $0.04 |
+| Whole suite (T1–T5) | $4.83 · 13.2 min | | $3.53 · 9.7 min | $0.71 · 12.7 min |
 
 What the numbers say:
 
-- **Accuracy.** z9 got every point in every run: 69/69 hidden tests, 8/8 bugs with zero regressions, 40/40 facts and 10/10 multi-hop answers. Every research answer came with a source.
-- **Research.** On deep research, Haiku workers carried 69% of z9's tokens while Opus planned and checked. z9 sent out 7–8 workers per run.
-- **Speed and cost.** At this size, z9 was slower and more expensive than plain Opus: 1.5× the cost and 1.7× the time. Every task fit in one agent, and Haiku alone also got everything right for about a quarter of Opus's cost. The planning and checking overhead pays off only when the work is big enough to split, and these tasks weren't. Larger jobs weren't measured.
+- Accuracy was a tie. Every setup got every point on T1–T4. On T5 each setup missed one passage in the same way: it kept a number but reworded the phrase around it ("42 of them" for "42 volunteers"), and the grader requires the exact phrase. All three cut the tell density from 8.7 per 100 words to 0.1 or less.
+- On the four coding and research tasks, plain Opus was cheaper than z9: z9 v1.2 cost 1.5–1.9× as much. The fast path didn't change this, because the Opus planner's own reading and checking set the floor.
+- On T5 (writing), z9 cost 33% less than plain Opus, because a Haiku editor did the rewriting while Opus only checked.
+- Haiku alone matched everyone on all five tasks for about a fifth of Opus's cost. These tasks fit in one agent and were well within Haiku's reach.
+- z9 was slower than plain Opus on four tasks and tied on the bug hunt.
+- Bottom line: for small, well-specified jobs, run a cheaper model directly. z9 is built for large jobs that split into independent pieces, and these benchmarks don't measure those.
 
 Times and costs are means over 1–2 runs per setup. Costs are the API-equivalent figures Claude Code reports.
 
@@ -93,8 +97,8 @@ cd research && ./install.sh
 
 What the installer does:
 
-- **Claude Code:** the skill to `~/.claude/skills/z9`, the agents to `~/.claude/agents/z9-builder.md`, `z9-researcher.md`, `z9-specialist.md`.
-- **ChatGPT / Codex:** the skill to `~/.agents/skills/z9`, the agents to `~/.codex/agents/z9_builder.toml`, `z9_researcher.toml`, `z9_specialist.toml`.
+- Claude Code: the skill to `~/.claude/skills/z9`, the agents to `~/.claude/agents/z9-builder.md`, `z9-researcher.md`, `z9-editor.md`, `z9-specialist.md`.
+- ChatGPT / Codex: the skill to `~/.agents/skills/z9`, the agents to `~/.codex/agents/z9_builder.toml`, `z9_researcher.toml`, `z9_editor.toml`, `z9_specialist.toml`.
 - Saves any older version it replaces to `~/.z9/backups/` and prints the usage guide.
 
 **3. Claude Code plugin.** Inside Claude Code:
@@ -186,6 +190,10 @@ The skill triggers on its own for big or splittable tasks. Ask for it by name:
 ```
 
 ```
+/z9 clean up the AI-sounding writing in docs/guide.md and keep every fact
+```
+
+```
 /z9 compare Supabase, Neon and PlanetScale for our app: we need branching, row-level security and EU hosting
 ```
 
@@ -193,8 +201,9 @@ The skill triggers on its own for big or splittable tasks. Ask for it by name:
 $z9 audit the API for auth and input-validation issues before launch
 ```
 
-- **Build mode:** the planner maps the project, records baseline test results, writes shared types and contracts, and gives each worker its own files. Workers run in parallel waves. The planner reviews every diff, reruns checks and runs the full suite at the end.
-- **Research mode:** the planner splits the question into lanes (one per option, sub-question or source type, plus a devil's advocate). Workers return findings with a source and a confidence for each claim. The planner opens the key sources and writes the answer with citations.
+- Build mode: the planner maps the project, records baseline test results, writes shared types and contracts, and gives each worker its own files. Workers run in parallel waves. The planner reviews every diff, reruns checks and runs the full suite at the end.
+- Research mode: the planner splits the question into lanes (one per option, sub-question or source type, plus a devil's advocate). Workers return findings with a source and a confidence for each claim. The planner opens the key sources and writes the answer with citations.
+- Writing mode: the planner runs `scripts/tells.py` on the text, an editor worker rewrites it in a check, rewrite, recheck loop, and the planner runs the final gate: tell density at most 1.0 per 100 words, every number, date and name kept, and length within 60–110% of the original. It cleans up style. It is not built to fool AI detectors or remove watermarks.
 
 ## Model routing
 
@@ -218,12 +227,12 @@ Every non-trivial run follows the same loop:
 RECALL → FRAME → PLAN → DISPATCH → VERIFY → (REPAIR ↺) → INTEGRATE → RETRO
 ```
 
-- **RECALL:** read the lessons files and apply what's relevant.
-- **FRAME + PLAN:** write down what "done" means and how it will be checked. Split the work and route each piece.
-- **DISPATCH:** launch a wave of workers in one message, each with a full brief.
-- **VERIFY / REPAIR:** read diffs, rerun checks, open sources. Fix slips directly, rewrite briefs for misunderstandings, escalate capability gaps.
-- **INTEGRATE:** merge, run the full check, report.
-- **RETRO:** record 0 to 5 lessons.
+- RECALL: read the lessons files and apply what's relevant.
+- FRAME + PLAN: write down what "done" means and how it will be checked. Split the work and route each piece.
+- DISPATCH: launch a wave of workers in one message, each with a full brief.
+- VERIFY / REPAIR: read diffs, rerun checks, open sources. Fix slips directly, rewrite briefs for misunderstandings, escalate capability gaps.
+- INTEGRATE: merge, run the full check, report.
+- RETRO: record 0 to 5 lessons.
 
 A live **z9 ledger** tracks each subtask in your messages:
 
@@ -240,10 +249,10 @@ budget: waves 1/4 · retries used 1 · escalations 0
 
 **Inner loops:**
 
-- **Worker self-check:** every brief says "iterate until the check passes or you've tried 3 fixes, then report exactly what fails."
-- **Brief refinement:** if two workers make the same mistake, patch the shared context before the next wave.
-- **Pre-screen reviewers:** for waves of more than about 6 reports, a cheap reviewer flags suspicious items first.
-- **Self-improving prompts:** two or three per brief, such as self-critique, a rubric, evidence discipline for research, and a stop rule.
+- Worker self-check: every brief says "iterate until the check passes or you've tried 3 fixes, then report exactly what fails."
+- Brief refinement: if two workers make the same mistake, patch the shared context before the next wave.
+- Pre-screen reviewers: for waves of more than about 6 reports, a cheap reviewer flags suspicious items first.
+- Self-improving prompts: two or three per brief, such as self-critique, a rubric, evidence discipline for research, and a stop rule.
 
 **Lessons across runs** live in `.z9/lessons.md` (this project) and `~/.z9/lessons.md` (your home folder, for z9 in general). Each lesson has a tag, a date and a count:
 
@@ -262,10 +271,10 @@ research/
 ├── .agents/plugins/marketplace.json  # ChatGPT / Codex marketplace
 ├── benchmarks/                       # tasks, hidden graders, runner, results
 ├── z9/                               # Claude Code skill
-│   ├── SKILL.md · references/ · assets/agents/z9-*.md · assets/settings.json
+│   ├── SKILL.md · references/ · scripts/tells.py · assets/agents/z9-*.md · assets/settings.json
 └── chatgpt/research/               # ChatGPT / Codex plugin
     ├── plugin.json
-    └── skills/z9/                    # SKILL.md · references/ · agents/openai.yaml
+    └── skills/z9/                    # SKILL.md · references/ · scripts/tells.py · agents/openai.yaml
         └── assets/codex-agents/z9_*.toml · config.toml
 ```
 

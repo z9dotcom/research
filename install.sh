@@ -72,20 +72,20 @@ install_claude() {
   say ""; say "${bold}Claude Code${reset}"
   copy_dir "$SRC/z9" "$CLAUDE_SKILLS/z9"
   ok "skill  → ~/.claude/skills/z9   (command: /z9)"
-  for a in z9-builder z9-researcher z9-specialist; do
+  for a in z9-builder z9-researcher z9-editor z9-specialist; do
     copy_file "$SRC/z9/assets/agents/$a.md" "$CLAUDE_AGENTS/$a.md"
   done
-  ok "agents → ~/.claude/agents/z9-builder, z9-researcher (Haiku), z9-specialist (Sonnet)"
+  ok "agents → ~/.claude/agents/z9-builder, z9-researcher, z9-editor (Haiku), z9-specialist (Sonnet)"
 }
 
 install_chatgpt() {
   say ""; say "${bold}ChatGPT desktop app + Codex${reset}"
   copy_dir "$SRC/chatgpt/research/skills/z9" "$CODEX_SKILLS/z9"
   ok "skill  → ~/.agents/skills/z9   (Codex: \$z9 · ChatGPT: @z9)"
-  for a in z9_builder z9_researcher z9_specialist; do
+  for a in z9_builder z9_researcher z9_editor z9_specialist; do
     copy_file "$SRC/chatgpt/research/skills/z9/assets/codex-agents/$a.toml" "$CODEX_AGENTS/$a.toml"
   done
-  ok "agents → ~/.codex/agents/z9_builder, z9_researcher (gpt-6-luna), z9_specialist (gpt-6.2-sol)"
+  ok "agents → ~/.codex/agents/z9_builder, z9_researcher, z9_editor (gpt-6-luna), z9_specialist (gpt-6.2-sol)"
   note "  Optional: add this to ~/.codex/config.toml so subagents default to the cheap model:"
   note "    [agents]"
   note "    max_concurrent_threads_per_session = 8"
@@ -97,8 +97,8 @@ install_chatgpt() {
 uninstall() {
   say "${bold}Removing z9 Research${reset}"
   rm -rf "$CLAUDE_SKILLS/z9" "$CODEX_SKILLS/z9"
-  rm -f "$CLAUDE_AGENTS"/z9-builder.md "$CLAUDE_AGENTS"/z9-researcher.md "$CLAUDE_AGENTS"/z9-specialist.md
-  rm -f "$CODEX_AGENTS"/z9_builder.toml "$CODEX_AGENTS"/z9_researcher.toml "$CODEX_AGENTS"/z9_specialist.toml
+  rm -f "$CLAUDE_AGENTS"/z9-builder.md "$CLAUDE_AGENTS"/z9-researcher.md "$CLAUDE_AGENTS"/z9-specialist.md "$CLAUDE_AGENTS"/z9-editor.md
+  rm -f "$CODEX_AGENTS"/z9_builder.toml "$CODEX_AGENTS"/z9_researcher.toml "$CODEX_AGENTS"/z9_specialist.toml "$CODEX_AGENTS"/z9_editor.toml
   rm -f "$HOME/.z9/.welcomed"
   ok "Removed the z9 skills and agents. Your lessons in ~/.z9 and any .z9/ project folders were kept."
   note "Backups from earlier installs (if any) are in ~/.z9/backups."

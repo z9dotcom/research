@@ -35,10 +35,30 @@ Why this works: Luna is built for fast, narrowly scoped, high-volume work and co
 | `references/failure-modes.md` | Something went wrong, or before a big run. |
 | `references/examples.md` | Worked end-to-end examples. |
 | `references/setup.md` | The user asks to install z9's agents/config into a project or their Codex setup. |
+| `references/writing.md` | Writing mode: the user wants prose cleaned up (drafts, READMEs, docs, emails) without losing facts. |
+| `scripts/tells.py` | Writing mode's checker. Run it; don't read it. |
 
-## Decide: z9 or just do it?
+## Decide: direct, fast path, or full z9?
 
-Use z9 when the work splits into **independent pieces**, each takes **real effort**, and each can be **checked** (tests, a build, sources you can open). Otherwise do it yourself — subagent workflows consume more tokens than single-agent runs, so they only pay off when there's real parallel volume. Say why if the user asked for z9 on a small task.
+Pick the cheapest mode that will reliably pass the check. Subagent workflows consume more tokens than single-agent runs: in z9's own benchmark, full z9 on small tasks matched a single strong agent's score at 1.5× the cost. Fan-out pays off on broad work that splits into independent pieces, and costs more everywhere else.
+
+| Mode | When | What you do |
+|---|---|---|
+| **Direct** | A handful of tool calls, a tight debug loop, or one subtle decision | Do it yourself. Say why if the user asked for z9. |
+| **Fast path** | The whole job fits in one worker's context **and** has a cheap, reliable check: a test command, a build, a grader, or answers you can spot-check | Give the **entire** task to **one** `gpt-6-luna` subagent, run the check yourself, accept on pass. See below. |
+| **Full z9** | The work splits into independent pieces, each takes real effort, and each can be checked | The run loop below. |
+
+When unsure between the fast path and full z9, start with the fast path. A failed check costs one cheap attempt and shows you where the hard part is.
+
+**The cost floor.** z9 can't make a session cheaper than its own planner model: in z9's re-run, the fast path still cost more than the planner alone on small tasks, because the planner's own reading and checking dominate. If cost matters more than an independent check, tell the user the cheapest option is switching the session to `gpt-6-luna` and skip z9.
+
+### Fast path (cheap model first, escalate on a failed check)
+
+1. Skip `references/` and the ledger. Read only what you need for the brief: the task and how it's checked.
+2. Spawn **one** subagent and wait for it: `z9_builder` (code) or `z9_researcher` (research) on `gpt-6-luna`, high effort, with the whole task: Goal, Context, Deliverable, Check, and "iterate until the Check passes or you've tried 3 fixes; then report exactly what fails."
+3. Verify with the check itself. For code, run the test or build command yourself and read the counts and exit code; that is enough evidence, so skim the changed-file list for scope instead of re-reading every line. For research, open the sources for two answers: the hardest-looking one and one at random.
+4. Pass: report, saying it ran on the fast path. Fail: re-spawn once with the exact failure output, then `z9_specialist` (`gpt-6.2-sol`), then do it yourself. If the failure shows the job is bigger than it looked, switch to full z9.
+5. RETRO only if something surprised you.
 
 ## The run loop
 
@@ -95,6 +115,14 @@ Full playbook in `references/research-playbook.md`.
 ## Build mode (summary)
 
 Full playbook in `references/build-playbook.md`: map the project and record baseline test results → write foundations (types, contracts) → assign file ownership → build in waves → verify each diff → integrate and run everything.
+
+## Writing mode (summary)
+
+When the user wants prose to read like careful human writing (a draft, README, docs, an email), follow `references/writing.md`.
+1. **The gate:** `scripts/tells.py --compare original new --max 1.0` checks tells, facts and length deterministically. Run it; don't eyeball.
+2. **One document:** fast path. Spawn one `z9_editor` (`gpt-6-luna`), which runs check → rewrite → recheck, and you run the gate once at the end.
+3. **Long document:** spawn one `z9_editor` per section in parallel. You gate the joined result and smooth the seams.
+4. It's a style edit, not detector evasion: keep every fact and invent nothing.
 
 ## Report formats to require
 

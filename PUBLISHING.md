@@ -90,7 +90,7 @@ Your repo is already a Claude Code plugin marketplace (`.claude-plugin/marketpla
 
    The part after `@` is the marketplace `name` in `.claude-plugin/marketplace.json`. It is not your repo name.
 
-3. Command names. Plugin skills are namespaced: the skill is `/research:z9`, and the agents are `research:z9-builder`, `research:z9-researcher` and `research:z9-specialist`. The `install.sh` route gives the plain `/z9` command instead. Use one route, not both, so you don't end up with two copies.
+3. Command names. Plugin skills are namespaced: the skill is `/research:z9`, and the agents are `research:z9-builder`, `research:z9-researcher`, `research:z9-editor` and `research:z9-specialist`. The `install.sh` route gives the plain `/z9` command instead. Use one route, not both, so you don't end up with two copies.
 
 4. Optional: submit to Anthropic's directory at https://claude.ai/directory/manage. You need a paid claude.ai plan, or the Owner role on a Team or Enterprise plan.
 

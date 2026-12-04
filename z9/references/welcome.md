@@ -17,6 +17,7 @@ Examples:
 - `/z9 migrate every class component in src/components to hooks`
 - `/z9 compare Supabase, Neon and PlanetScale for our app — we need branching, RLS and EU hosting`
 - `/z9 audit this API for auth and input-validation bugs before launch`
+- `/z9 clean up the AI-sounding writing in docs/guide.md and keep every fact`
 - `/z9 add tests for everything in src/lib that has none`
 
 ### What happens
@@ -29,7 +30,7 @@ Examples:
 You'll see a **z9 ledger** table while it works, showing each piece, which model has it, and its status.
 
 ### Good to know
-- **Best for big or splittable work.** For a one-line fix z9 will just do it directly.
+- **Best for big or splittable work.** For a one-line fix z9 just does it directly, and for a small job with tests it hands the whole thing to one cheap Haiku worker and checks the result (the fast path).
 - **Research mode** is great for "which X should we use", market scans, docs sweeps and due diligence — every claim comes back with a source.
 - **Supercharge a project:** `/z9 install` adds the z9 agents, a CLAUDE.md section and recommended settings to the current repo (you approve each change).
 - **Lessons** live in `.z9/lessons.md` (per project) and `~/.z9/lessons.md` (global). Edit or delete them anytime.

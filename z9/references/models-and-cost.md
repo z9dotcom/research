@@ -41,13 +41,20 @@ Haiku's per-token price is a small fraction of Opus's (check the current numbers
 - Some Haiku work gets redone (re-dispatches, escalations).
 - Each subagent re-reads some context it needs.
 
-z9 pays off most when the worker share of tokens is large: lots of reading (research, codebase mapping), lots of similar edits (migrations, test suites), lots of independent pieces. It pays off least on small tasks or tasks dominated by judgment — which is why the "z9 or just do it?" check in SKILL.md matters.
+z9 pays off most when the worker share of tokens is large: lots of reading (research, codebase mapping), lots of similar edits (migrations, test suites), lots of independent pieces. It pays off least on small tasks or tasks dominated by judgment — which is why SKILL.md's "direct, fast path, or full z9?" check matters.
 
 To keep the balance right:
 - Keep briefs dense: paste the 10 relevant lines, don't make every worker read the same 2,000-line file.
 - Ask for summaries with pointers, not raw dumps, so your Opus context doesn't fill with worker output.
 - Verify by sampling where trust is earned; verify fully where it matters (see `verification.md`).
 - Fix small problems yourself instead of a full re-dispatch round trip.
+
+### Evidence
+
+- **z9's own benchmark** (`benchmarks/` in the repo): on four small tasks, full z9 scored the same as a single Opus session (100%) at 1.5× the cost and 1.7× the time. Haiku alone also scored 100% at about a quarter of Opus's cost. That result is why the fast path exists.
+- **Anthropic** (multi-agent research system, June 2025): agents use about 4× the tokens of chat, and multi-agent systems about 15×. Token usage alone explained 80% of the performance variance on their browsing eval. https://www.anthropic.com/engineering/multi-agent-research-system
+- **Google Research et al.** (arXiv 2512.08296): compared with a single agent, multi-agent setups ranged from +80.8% on decomposable work to −70.0% on sequential work. https://arxiv.org/abs/2512.08296
+- **FrugalGPT** (arXiv 2305.05176): a cascade that tries cheaper models first and escalates only when an answer fails a check matched the best single model at much lower cost. z9's fast path uses the same idea with your real check (tests, a grader) as the gate.
 
 ## Effort
 

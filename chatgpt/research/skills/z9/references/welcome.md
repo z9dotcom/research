@@ -17,6 +17,7 @@ Examples:
 - `$z9 migrate every class component in src/components to hooks`
 - `@z9 compare Supabase, Neon and PlanetScale for our app — we need branching, RLS and EU hosting`
 - `$z9 audit this API for auth and input-validation bugs before launch`
+- `$z9 clean up the AI-sounding writing in docs/guide.md and keep every fact`
 - `@z9 research the market for AI note-taking apps for students: players, pricing, gaps`
 
 ### What happens
@@ -29,7 +30,7 @@ Examples:
 You'll see a **z9 ledger** table while it works: each piece, its model, tries and status.
 
 ### Good to know
-- **Best for big or splittable work.** Subagents use more tokens than a single agent, so for small tasks z9 just does the work directly.
+- **Best for big or splittable work.** Subagents use more tokens than a single agent, so tiny tasks are done directly, and a small job with tests goes to one cheap Luna worker whose result is checked (the fast path).
 - **Research mode** gives you sourced findings with confidence levels and a clear recommendation.
 - **Supercharge your setup:** `$z9 install` adds the z9 custom agents (`z9_builder`, `z9_researcher`, `z9_specialist`), an `AGENTS.md` section and recommended config (you approve each change).
 - **Lessons** live in `.z9/lessons.md` (per project) and `~/.z9/lessons.md` (global). Edit or delete them anytime.

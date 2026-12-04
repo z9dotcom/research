@@ -21,14 +21,23 @@ PROMPTS = {
                    "`python3 -m unittest discover -s tests`. When done, list each bug you fixed in FIXES.md."),
     "t3-research": open(os.path.join(TASKS, "t3-research", "prompt.md")).read().strip(),
     "t4-deep-research": open(os.path.join(TASKS, "t4-deep-research", "prompt.md")).read().strip(),
+    "t5-writing": ("The `passages/` folder holds 8 short pieces (p1.md to p8.md) written in a heavy machine-generated "
+                   "style. Rewrite each file in place so it reads like careful, plain human writing. Keep every fact "
+                   "exactly as written (numbers, dates, names, amounts, versions), keep each piece between 60% and 110% "
+                   "of its original word count, and keep it as prose paragraphs. Untouched copies are in `originals/`. "
+                   "A style checker is included: `python3 tells.py passages/p1.md` lists the tells, and "
+                   "`python3 tells.py --compare originals/p1.md passages/p1.md --max 1.0` is the pass gate for one piece. "
+                   "Don't edit `tells.py` or `originals/`."),
 }
+EXTRA_ALLOWED = {"t5-writing": ["Bash(python3 tells.py:*)"]}
 
 CONFIGS = {  # name -> (model, use z9?)
-    "z9":    ("claude-opus-5-5",  True),
+    "z9":    ("claude-opus-5-5",  True),   # z9 v1.1
+    "z9v2":  ("claude-opus-5-5",  True),   # z9 v1.2: adds the small-task fast path
     "opus":  ("claude-opus-5-5",  False),
     "haiku": ("claude-haiku-5-5", False),
 }
-REPS = {"z9": 2, "opus": 2, "haiku": 1}
+REPS = {"z9": 2, "z9v2": 1, "opus": 2, "haiku": 1}
 
 ALLOWED = ",".join([
     "Read", "Edit", "Write", "Glob", "Grep", "Agent", "Skill", "TodoWrite", "WebSearch", "WebFetch",
@@ -60,7 +69,7 @@ def run_one(claude, root, task, cfg, rep):
         os.makedirs(work)
     prompt = ("/z9 " if use_z9 else "") + PROMPTS[task]
     cmd = [claude, "-p", prompt, "--output-format", "json", "--model", model, "--effort", "high",
-           "--max-turns", "120", "--permission-mode", "acceptEdits", "--allowedTools", ALLOWED]
+           "--max-turns", "120", "--permission-mode", "acceptEdits", "--allowedTools", ",".join([ALLOWED] + EXTRA_ALLOWED.get(task, []))]
     if not use_z9:
         cmd += ["--disallowedTools", "Skill"]
     t0 = time.time()
@@ -104,6 +113,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", nargs="*", help="task:config:rep entries to run")
     ap.add_argument("--tasks", nargs="*", help="run only these tasks")
+    ap.add_argument("--configs", nargs="*", help="run only these configs (z9, z9v2, opus, haiku)")
     ap.add_argument("--parallel", type=int, default=5)
     a = ap.parse_args()
     todo = jobs()
@@ -112,6 +122,8 @@ def main():
         todo = [j for j in todo if j in want]
     if a.tasks:
         todo = [j for j in todo if j[0] in a.tasks]
+    if a.configs:
+        todo = [j for j in todo if j[1] in a.configs]
     os.makedirs(a.out, exist_ok=True)
     print(f"running {len(todo)} jobs, {a.parallel} at a time -> {a.out}", flush=True)
     with cf.ThreadPoolExecutor(a.parallel) as ex:

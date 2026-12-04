@@ -39,7 +39,15 @@ Luna is priced and tuned for lighter, high-volume work; Sol costs more and reaso
 - some work is redone (re-briefs, escalations);
 - each subagent does its own model and tool work, so subagent runs use more total tokens than a single agent.
 
-z9 pays off most on parallel volume: broad research, codebase mapping, migrations, test suites. On small or judgment-dominated tasks, do it directly.
+z9 pays off most on parallel volume: broad research, codebase mapping, migrations, test suites. On small tasks, use the fast path (one Luna worker plus your check) or do it directly; on judgment-dominated tasks, do it directly.
+
+### Evidence
+
+- **z9's own benchmark** (`benchmarks/` in the repo, run in Claude Code): on four small tasks, full z9 scored the same as a single strong agent (100%) at 1.5× the cost and 1.7× the time. The cheap model alone also scored 100%. That result is why the fast path exists.
+- **OpenAI** (Codex subagents docs): subagent workflows consume more tokens than comparable single-agent runs; parallel agents suit read-heavy work more than parallel edits.
+- **Anthropic** (multi-agent research system, June 2025): agents use about 4× the tokens of chat, and multi-agent systems about 15×. https://www.anthropic.com/engineering/multi-agent-research-system
+- **Google Research et al.** (arXiv 2512.08296): compared with a single agent, multi-agent setups ranged from +80.8% on decomposable work to −70.0% on sequential work. https://arxiv.org/abs/2512.08296
+- **FrugalGPT** (arXiv 2305.05176): a cascade that tries cheaper models first and escalates only when an answer fails a check matched the best single model at much lower cost. z9's fast path uses the same idea with your real check (tests, a grader) as the gate.
 
 ## Sizing the fan-out
 
