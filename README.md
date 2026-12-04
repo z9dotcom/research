@@ -57,6 +57,17 @@ What the numbers say:
 
 Times and costs are means over 1–2 runs per setup. Costs are the API-equivalent figures Claude Code reports.
 
+### Writing checker calibration
+
+The writing gate is set using the calibration method from Google DeepMind's SynthID-Text paper (*Nature*, 2024). The threshold is chosen on human text so that about 1% of it is wrongly flagged, then tested on held-out data. The data is the HC3 dataset: Reddit answers written before ChatGPT existed, and ChatGPT's answers to the same questions.
+
+| Held-out answers | Human, wrongly failed | ChatGPT (2022), flagged | Claude Haiku 5.5, flagged |
+|---|---|---|---|
+| Old rule | 5.6% | 50.7% | 0 of 40 |
+| New rule | 0.9% | 27.1% | 0 of 40 |
+
+The new rule wrongly fails about one human answer in a hundred, down from one in eighteen. The table also shows what the checker is: it finds stock phrasing, which 2022 ChatGPT used a lot and Haiku 5.5 didn't use at all. It does not detect AI writing. Details are in [`benchmarks/calibration/`](benchmarks/calibration/README.md).
+
 ## Install
 
 Five ways in. Options 1 and 2 cover both apps.
@@ -203,7 +214,7 @@ $z9 audit the API for auth and input-validation issues before launch
 
 - Build mode: the planner maps the project, records baseline test results, writes shared types and contracts, and gives each worker its own files. Workers run in parallel waves. The planner reviews every diff, reruns checks and runs the full suite at the end.
 - Research mode: the planner splits the question into lanes (one per option, sub-question or source type, plus a devil's advocate). Workers return findings with a source and a confidence for each claim. The planner opens the key sources and writes the answer with citations.
-- Writing mode: the planner runs `scripts/tells.py` on the text, an editor worker rewrites it in a check, rewrite, recheck loop, and the planner runs the final gate: tell density at most 1.0 per 100 words, every number, date and name kept, and length within 60–110% of the original. It cleans up style. It is not built to fool AI detectors or remove watermarks.
+- Writing mode: the planner runs `scripts/tells.py` on the text, an editor worker rewrites it in a check, rewrite, recheck loop, and the planner runs the final gate: at most 1.0 tells per 100 words (or a tell score of 2 or less, so one stray phrase doesn't fail a short text), every number, date and name kept, and length within 60–110% of the original. It cleans up style. It is not built to fool AI detectors or remove watermarks.
 
 ## Model routing
 

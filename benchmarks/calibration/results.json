@@ -1,0 +1,162 @@
+{
+  "dataset": "HC3 reddit_eli5 (first 4 MB of Hello-SimpleAI/HC3)",
+  "split": "test",
+  "max": 1.0,
+  "allow": 2,
+  "old_allow": 0,
+  "unparseable_lines": 1,
+  "rows_test": 664,
+  "skipped_under_50_words": {
+    "human": 824,
+    "chatgpt": 1
+  },
+  "test": {
+    "chosen": {
+      "human": {
+        "50-99": {
+          "n": 586,
+          "flagged": 3,
+          "rate": 0.005119453924914676,
+          "mean_density": 0.16
+        },
+        "100-199": {
+          "n": 366,
+          "flagged": 2,
+          "rate": 0.00546448087431694,
+          "mean_density": 0.12
+        },
+        "200-399": {
+          "n": 160,
+          "flagged": 6,
+          "rate": 0.0375,
+          "mean_density": 0.17
+        },
+        "400+": {
+          "n": 56,
+          "flagged": 0,
+          "rate": 0.0,
+          "mean_density": 0.12
+        },
+        "All": {
+          "n": 1168,
+          "flagged": 11,
+          "rate": 0.009417808219178082,
+          "mean_density": 0.15
+        }
+      },
+      "chatgpt": {
+        "50-99": {
+          "n": 14,
+          "flagged": 1,
+          "rate": 0.07142857142857142,
+          "mean_density": 0.66
+        },
+        "100-199": {
+          "n": 417,
+          "flagged": 103,
+          "rate": 0.24700239808153476,
+          "mean_density": 1.15
+        },
+        "200-399": {
+          "n": 232,
+          "flagged": 76,
+          "rate": 0.3275862068965517,
+          "mean_density": 0.92
+        },
+        "400+": {
+          "n": 0,
+          "flagged": 0,
+          "rate": null,
+          "mean_density": null
+        },
+        "All": {
+          "n": 663,
+          "flagged": 180,
+          "rate": 0.27149321266968324,
+          "mean_density": 1.06
+        }
+      }
+    },
+    "old": {
+      "human": {
+        "50-99": {
+          "n": 586,
+          "flagged": 37,
+          "rate": 0.06313993174061433,
+          "mean_density": 0.16
+        },
+        "100-199": {
+          "n": 366,
+          "flagged": 22,
+          "rate": 0.060109289617486336,
+          "mean_density": 0.12
+        },
+        "200-399": {
+          "n": 160,
+          "flagged": 6,
+          "rate": 0.0375,
+          "mean_density": 0.17
+        },
+        "400+": {
+          "n": 56,
+          "flagged": 0,
+          "rate": 0.0,
+          "mean_density": 0.12
+        },
+        "All": {
+          "n": 1168,
+          "flagged": 65,
+          "rate": 0.05565068493150685,
+          "mean_density": 0.15
+        }
+      },
+      "chatgpt": {
+        "50-99": {
+          "n": 14,
+          "flagged": 4,
+          "rate": 0.2857142857142857,
+          "mean_density": 0.66
+        },
+        "100-199": {
+          "n": 417,
+          "flagged": 256,
+          "rate": 0.6139088729016786,
+          "mean_density": 1.15
+        },
+        "200-399": {
+          "n": 232,
+          "flagged": 76,
+          "rate": 0.3275862068965517,
+          "mean_density": 0.92
+        },
+        "400+": {
+          "n": 0,
+          "flagged": 0,
+          "rate": null,
+          "mean_density": null
+        },
+        "All": {
+          "n": 663,
+          "flagged": 336,
+          "rate": 0.5067873303167421,
+          "mean_density": 1.06
+        }
+      }
+    }
+  },
+  "haiku": {
+    "n": 40,
+    "chosen": {
+      "n": 40,
+      "flagged": 0,
+      "rate": 0.0,
+      "mean_density": 0.07
+    },
+    "old": {
+      "n": 40,
+      "flagged": 0,
+      "rate": 0.0,
+      "mean_density": 0.07
+    }
+  }
+}

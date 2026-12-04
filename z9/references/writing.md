@@ -13,7 +13,16 @@ python3 <skill>/scripts/tells.py draft.md                            # list tell
 python3 <skill>/scripts/tells.py --compare original.md draft.md --max 1.0   # the gate
 ```
 
-The gate passes when the density is at most 1.0 tells per 100 words, no fact from the original is missing (numbers, dates, money, versions, URLs, code spans, multi-word names), and the length is 60–110% of the original. On 30,000 words of pre-2022 human prose (Python's standard-library docs) it scored 0.63, so 1.0 leaves room for normal writing.
+The gate passes when the style is clean (at most 1.0 tells per 100 words, or a total tell score of 2 or less), no fact from the original is missing (numbers, dates, money, versions, URLs, code spans, multi-word names), and the length is 60–110% of the original. `--allow 0` drops the score allowance and judges by density alone.
+
+**How the gate was set.** It uses the calibration method from the SynthID-Text paper. The threshold is chosen on known human text so that about 1% of it is wrongly flagged, and then checked at different lengths, because short texts carry less evidence. The data is HC3: Reddit "Explain Like I'm Five" answers written before ChatGPT existed, plus ChatGPT's answers to the same questions. The allowance was chosen on one half of the questions and tested on the other half:
+
+| Held-out half (answers of 50+ words) | Human answers wrongly failed | ChatGPT answers (Dec 2022) flagged |
+|---|---|---|
+| Old rule (density only) | 5.6% (65 of 1,168) | 50.7% (336 of 663) |
+| Current rule (score allowance 2) | 0.9% (11 of 1,168) | 27.1% (180 of 663) |
+
+The same rule flagged 0 of 40 fresh answers from Claude Haiku 5.5, which averaged 0.07 tells per 100 words. Current models rarely use these stock phrases unprompted. So this is a style checker, not a detector, and a clean score says nothing about who wrote a text. The full method, data and per-length numbers are in the repo's `benchmarks/calibration/`.
 
 ## The loop
 
@@ -41,7 +50,7 @@ Grouped as in Wikipedia's "Signs of AI writing" guide and word-frequency studies
 - Participle tails (", highlighting its importance"): delete, or state the specific consequence.
 - Summary closers that repeat the paragraph: cut them.
 
-**Punctuation and formatting.** Stacks of em dashes (keep about one per 200 words; use commas, colons, parentheses or full stops), bold labels inside running prose, emoji bullets, chatbot residue ("Here are several…", "I hope this helps").
+**Punctuation and formatting.** Stacks of em dashes (keep about one per 200 words; use commas, colons, parentheses or full stops; only the "—" character counts, since a typed `--` is a common human habit), bold labels inside running prose, emoji bullets, chatbot residue ("Here are several…", "I hope this helps").
 
 **Vague attribution and puffery.** "Experts say", "studies show", "widely regarded", "breathtaking", "world-class". Fix: name the source, give the number, or cut.
 
@@ -58,4 +67,5 @@ Grouped as in Wikipedia's "Signs of AI writing" guide and word-frequency studies
 - Wikipedia, "Signs of AI writing" (WikiProject AI Cleanup): https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing. This guide paraphrases its categories; no text is copied.
 - Kobak et al., "Delving into ChatGPT usage in academic writing through excess vocabulary": https://arxiv.org/abs/2406.07016. "delves" appeared about 28× more often than expected in 2024 PubMed abstracts.
 - Kousha & Thelwall: https://arxiv.org/abs/2509.09596. Large rises from 2022 to 2024–25 for *delve*, *underscore*, *intricate* and *meticulous*.
-- Dathathri et al. (Google DeepMind), "Scalable watermarking for identifying large language model outputs", *Nature* 634, 818–823 (2024): https://doi.org/10.1038/s41586-024-08025-4
+- Dathathri et al. (Google DeepMind), "Scalable watermarking for identifying large language model outputs", *Nature* 634, 818–823 (2024): https://doi.org/10.1038/s41586-024-08025-4. Its Methods section sets the detector's threshold from the top 1% of scores on unwatermarked text and notes that longer texts carry more evidence. The gate above borrows that calibration method.
+- Guo et al., "How Close is ChatGPT to Human Experts? Comparison Corpus, Evaluation, and Detection" (HC3 dataset, CC BY-SA 4.0): https://arxiv.org/abs/2301.07597. It was used for calibration. The z9 repo includes 40 of its questions, credited under that license, and none of its answers.
