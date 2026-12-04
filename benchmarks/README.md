@@ -41,4 +41,5 @@ python3 benchmarks/aggregate.py /tmp/z9runs
 - **Sized for one agent.** All four tasks fit comfortably in one agent's context, which is the case z9's own guidance says to skip. Larger jobs, where parallel workers have more to win, weren't measured.
 - **Shared conditions.** Runs went 3 at a time on one machine and one account, so wall times include some contention. The conditions were the same for all setups.
 - **Plain Opus isn't strictly solo.** Claude Code can spawn its own helper agents and uses a small model to read fetched web pages, so "Opus alone" also shows some Haiku usage on the research tasks.
+- **Shared lessons.** z9 runs read and write the global lessons file (`~/.z9/lessons.md`), so a later z9 run could use what an earlier one learned. That is z9's self-improvement loop working as designed, but it means the z9 runs weren't fully independent.
 - One grader fix after the runs: T4 originally failed the answer "fastapi (organization)" for an extra label. The grader now ignores notes in parentheses, and every run was re-graded with the same grader.
