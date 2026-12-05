@@ -51,6 +51,17 @@ z9 has a built-in humanizer. Hand it a draft, an essay, a README or an email and
 - It's cheap. A Haiku editor does the rewriting while Opus checks, so z9 cleaned up the writing benchmark for 33% less than Opus alone.
 - No watermark. z9 adds no watermark, tag or hidden marker to anything it writes. You get back plain text and nothing else.
 
+It's all one skill: the humanizer, the checker and the editor agent ship inside `/z9` in Claude Code and `$z9` / `@z9` in ChatGPT and Codex, with nothing extra to install. The obvious giveaways it catches include:
+
+| Giveaway | Example |
+|---|---|
+| Em dashes everywhere | `—` in sentence after sentence |
+| Overused AI words | `delve`, `tapestry`, `testament` |
+| "Not just X" framing | `it's not just a tool, it's a movement` |
+| Filler openers | `it's important to note`, `in today's fast-paced world` |
+| Chatbot sign-offs | `I hope this helps!` |
+| Emoji bullets and bold labels | `- 🚀 Fast setup`, `- **Speed:** fast` |
+
 ```
 /z9 clean up the AI-sounding writing in essay.md and keep every fact
 ```
