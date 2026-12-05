@@ -2,7 +2,7 @@
 
 **Planner plans, workers work, planner verifies.**
 
-**research** (skill name **z9**) is a skill for big coding and research jobs. It works in **Claude Code** and in **ChatGPT / Codex**. The main session plans the work, hands the bulk of it to cheap, fast worker models running in parallel, then checks every result before it reaches you.
+**research** (skill name **z9**) is a skill for big coding and research jobs. It works in **Claude Code** and in **ChatGPT / Codex**. The main session plans the work, hands the bulk of it to cheap, fast worker models running in parallel, then checks every result before it reaches you. It also has a built-in humanizer that turns stiff, AI-sounding writing into plain human prose without losing a single fact.
 
 | App | Planner (main session) | Workers (volume) | Specialist (escalations) |
 |---|---|---|---|
@@ -32,6 +32,28 @@
 - Checked work: the planner does the judgment and checks every worker result before it reaches you.
 
 **The honest cost note.** The planner still spends tokens on planning, briefing, verifying and synthesizing, and some work gets redone. So the real saving is smaller than the per-token price gap. It should be biggest on wide research, codebase mapping, migrations and test suites (not measured yet), and it is smallest on small or judgment-heavy tasks. For small tasks z9 tells the agent to skip the workflow. The benchmarks below show the small-task side of this.
+
+### The research behind the design
+
+These are published results for the planner-plus-workers approach z9 is built on. They come from other teams' tests, not from z9's own benchmarks.
+
+- Anthropic's multi-agent research system, with Claude Opus 4 leading and Claude Sonnet 4 workers, beat a single Claude Opus 4 agent by 90.2% on Anthropic's internal research eval. Running workers and their tool calls in parallel cut research time by up to 90% on complex queries. ([Anthropic, June 2025](https://www.anthropic.com/engineering/multi-agent-research-system))
+- A study by Google Research and others found a multi-agent setup did 80.8% better than a single agent on a task that splits into independent pieces, and 70% worse on a step-by-step task. That's why z9 fans out only on splittable jobs. ([arXiv 2512.08296](https://arxiv.org/abs/2512.08296))
+- FrugalGPT matched the best single model with up to 98% less cost by trying cheaper models first and escalating only when an answer fails a check. z9's fast path works the same way. ([arXiv 2305.05176](https://arxiv.org/abs/2305.05176))
+
+## Writes like a person
+
+z9 has a built-in humanizer. Hand it a draft, an essay, a README or an email and it comes back in a plain, confident, human tone, with every fact exactly where you left it.
+
+- It catches the giveaways. A checker scans for over 120 patterns that make text sound machine-made: stock words like `delve` and `tapestry`, filler like `it's important to note` and `in today's fast-paced world`, `it's not just X, it's Y` structures, chatbot sign-offs, and piles of em dashes.
+- It keeps your facts. A script checks every rewrite, so nothing rests on eyeballing: each number, date, name, link and code span has to survive, and the length has to stay within 60–110% of the original. Anything missing goes back for another round.
+- It's measured. In the writing benchmark, heavily AI-styled passages went from 8.7 tells per 100 words to 0.1 or less. The pass bar is calibrated on real human writing using the method from Google DeepMind's SynthID-Text paper (*Nature*, 2024), and on held-out data it wrongly fails just 0.9% of human answers.
+- It's cheap. A Haiku editor does the rewriting while Opus checks, so z9 cleaned up the writing benchmark for 33% less than Opus alone.
+- No watermark. z9 adds no watermark, tag or hidden marker to anything it writes. You get back plain text and nothing else.
+
+```
+/z9 clean up the AI-sounding writing in essay.md and keep every fact
+```
 
 ## Benchmarks (real runs)
 
